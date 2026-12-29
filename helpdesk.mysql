@@ -1,0 +1,32 @@
+-- Run this once in MySQL before starting the program
+CREATE DATABASE IF NOT EXISTS helpdesk;
+USE helpdesk;
+
+CREATE TABLE IF NOT EXISTS users (
+    user_id INT PRIMARY KEY, employee_id INT, role INT, name VARCHAR(50),
+    department VARCHAR(30), email VARCHAR(50), mobile VARCHAR(15), password VARCHAR(20));
+CREATE TABLE IF NOT EXISTS technicians (
+    technician_id INT PRIMARY KEY, name VARCHAR(50), specialization VARCHAR(30));
+CREATE TABLE IF NOT EXISTS tickets (
+    ticket_id INT PRIMARY KEY, employee_id INT, technician_id INT, category VARCHAR(30),
+    description VARCHAR(200), priority VARCHAR(10), status VARCHAR(15), date VARCHAR(20),
+    troubleshooting VARCHAR(150), resolution VARCHAR(150), comments VARCHAR(80),
+    rating INT, escalated INT, created BIGINT, assigned BIGINT, resolved BIGINT);
+CREATE TABLE IF NOT EXISTS ticket_history (
+    history_id INT AUTO_INCREMENT PRIMARY KEY, ticket_id INT,
+    old_status VARCHAR(15), new_status VARCHAR(15), updated_date DATETIME);
+CREATE TABLE IF NOT EXISTS troubleshooting (
+    troubleshooting_id INT AUTO_INCREMENT PRIMARY KEY, ticket_id INT,
+    diagnosis VARCHAR(150), solution VARCHAR(150));
+CREATE TABLE IF NOT EXISTS assets (
+    asset_id INT, employee_id INT, asset_name VARCHAR(40), asset_type VARCHAR(20),
+    serial_no VARCHAR(30), department VARCHAR(30), purchase_date VARCHAR(12),
+    warranty VARCHAR(12), status VARCHAR(20));
+CREATE TABLE IF NOT EXISTS sla (
+    sla_id INT PRIMARY KEY, priority VARCHAR(10), response_time INT, resolution_time INT);
+CREATE TABLE IF NOT EXISTS feedback (
+    feedback_id INT AUTO_INCREMENT PRIMARY KEY, ticket_id INT, rating INT, comments VARCHAR(80));
+
+-- SLA targets in minutes
+REPLACE INTO sla VALUES (1,'Critical',15,120), (2,'High',30,240),
+                        (3,'Medium',240,1440), (4,'Low',1440,4320);

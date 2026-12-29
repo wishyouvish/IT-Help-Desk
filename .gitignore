@@ -1,0 +1,15 @@
+# Compiled files
+*.exe
+*.o
+*.obj
+
+# Runtime data
+*.dat
+*.log
+
+# Editor settings
+.vscode/
+
+# Environment files
+.env
+.env.*
